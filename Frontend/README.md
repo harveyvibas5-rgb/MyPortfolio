@@ -1,16 +1,11 @@
-# Silver Portfolio
-React + Vite portfolio with reusable components, CSS variables and persistent light/dark mode. Default theme: dark. Desktop layout scales to the viewport (including 1980 × 1080), not a fixed-size canvas.
+# Harvey's portfolio — Tailwind CSS v4
 
-## Run locally
-Requires Node.js 20+ (22 recommended).
+Copy the contents of this Frontend folder into your existing MyPortfolio/Frontend folder. Back up your project first. Keep your existing .env; this archive does not contain it. If you already have custom package dependencies or Vite settings, merge those rather than overwriting them. Remove old src/styles.css after copying; main.jsx now imports index.css only.
 
-```bash
-npm install
-npm run dev
-```
-Open the local URL printed by Vite. To build: `npm run build`. To preview the build: `npm run preview`.
+Run npm install, then npm run dev. Run npm run build to verify before deployment. Node 20+ recommended.
 
-## Customize
-Edit `src/data/portfolio.js` for your name, email, social URLs, skills and project data. Empty contact links are intentionally hidden. The analytics project and both project thumbnails are illustrative mockups, not real screenshots. Replace a project's `image` with `/images/your-file.png` after placing the file in `public/images/`. Remove the sample project if not needed. Update the document title in `index.html`.
+Set VITE_R2_PUBLIC_URL in Frontend/.env to your actual public bucket URL (no secret keys). Expected object keys: Cropee/HomePage.png, Cropee/SellerDashboard.png, Cropee/AdminDashboard.png. Without the URL the Cropee mockup is shown. The gallery uses the original screenshot colors. Update profile/social details in src/data/portfolio.js; Analytics Dashboard is a sample concept.
 
-Theme logic is in `src/context/ThemeContext.jsx`; all shared colors and responsive styles are in `src/styles.css`. `App.jsx` only composes the sections; `ProjectCard.jsx` and `SectionHeading.jsx` are reusable.
+Vercel: use Vite preset, root Frontend, build npm run build, output dist. Set VITE_R2_PUBLIC_URL before building. r2.dev is a rate-limited development endpoint; a custom R2 domain is recommended for production.
+
+All styling uses Tailwind utilities; index.css contains only Tailwind import and the dark-mode variant. App renders pages/MainPage.jsx. Theme is persisted in localStorage.

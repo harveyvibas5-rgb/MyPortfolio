@@ -1,6 +1,6 @@
 export default function OrbitalGraphic() {
   return (
-    <svg className="orbital-art" viewBox="0 0 500 500" aria-hidden="true">
+    <svg className="mx-auto w-full max-w-[280px] text-neutral-500 md:max-w-[650px] dark:text-neutral-400" viewBox="0 0 500 500" aria-hidden="true">
       <defs>
         <radialGradient id="glow">
           <stop stopColor="currentColor" stopOpacity=".15" />
@@ -26,7 +26,7 @@ export default function OrbitalGraphic() {
         <circle cx="250" cy="250" r="185" strokeDasharray="3 8" />
         <circle cx="250" cy="250" r="150" />
       </g>
-      <g className="orbit" fill="none" stroke="currentColor">
+      <g className="[transform-box:view-box] origin-center motion-safe:animate-[spin_40s_linear_infinite]" fill="none" stroke="currentColor">
         <ellipse
           cx="250"
           cy="250"
@@ -52,7 +52,7 @@ export default function OrbitalGraphic() {
         width="210"
         height="210"
         rx="36"
-        className="orbital-face"
+        className="fill-neutral-200 dark:fill-neutral-900"
         stroke="url(#metal)"
         strokeWidth="2"
       />
