@@ -1,15 +1,27 @@
 const R2_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
 
+// ==========================================
+// PROFILE INFORMATION
+// ==========================================
+
 export const profile = {
-  name: "Harvey",
+  name: "Harvey Vibas",
   role: "Full-stack web developer",
   location: "Philippines",
-  email: "",
-  github: "",
-  linkedin: "",
+
+  email: "harveyvibas33@gmail.com",
+  github: "https://github.com/harveyvibas5-rgb",
+  linkedin: "https://www.linkedin.com/in/harvey-vibas-b063b7383/",
+  resume: `${R2_URL}/Resume/Harvey-Vibas-Resume.pdf`,
+
   available: true,
-  bio: "I’m a developer passionate about building functional and visually refined web applications, solving real-world problems, and continuously improving my craft.",
+
+  bio: "I'm Harvey Vibas, a 22-year-old fourth-year BSIT student from the Philippines and an aspiring full-stack web developer. I'm passionate about building responsive, user-friendly web applications, exploring new technologies, and continuously improving my skills to solve real-world problems.",
 };
+
+// ==========================================
+// FEATURED PROJECTS
+// ==========================================
 
 export const projects = [
   {
@@ -21,12 +33,25 @@ export const projects = [
       "An agricultural e-commerce platform connecting local farmers and consumers, featuring dedicated buyer, seller, and administrator interfaces.",
 
     tech: [
-      "React",
+      "JavaScript",
+      "React.js",
+      "Tailwind CSS",
+      "Vite",
       "Node.js",
       "Express.js",
       "Azure SQL",
-      "Tailwind CSS",
+      "Socket.IO",
+      "JWT",
+      "bcrypt",
       "Cloudflare R2",
+      "Google OAuth",
+      "Facebook Graph API",
+      "Resend",
+      "GetOTP",
+      "OpenStreetMap",
+      "Nominatim",
+      "REST API",
+      "Render",
     ],
 
     url: "https://cropee.garden",
@@ -40,36 +65,54 @@ export const projects = [
         label: "Buyer Marketplace",
       },
       {
-        src: `${R2_URL}/Cropee/SellerDashboard.png`,
-        label: "Seller Dashboard",
+        src: `${R2_URL}/Cropee/Buyer%20Dashboard.png`,
+        label: "Buyer Dashboard",
       },
       {
         src: `${R2_URL}/Cropee/AdminDashboard.png`,
         label: "Admin Dashboard",
       },
+      {
+        src: `${R2_URL}/Cropee/SellerDashboard.png`,
+        label: "Seller Dashboard",
+      },
     ],
-  },
-
-  {
-    id: "analytics",
-    title: "Analytics Dashboard",
-    type: "Project concept",
-    description: "A modern dashboard for meaningful data visualization.",
-    tech: ["React", "Tailwind CSS", "Chart.js"],
-    url: "",
-    featured: false,
-    preview: "analytics",
-    image: "",
   },
 ];
 
+// ==========================================
+// CATEGORIZED TECHNICAL SKILLS
+// ==========================================
+
+export const skillCategories = [
+  {
+    id: "frontend",
+    title: "Frontend Development",
+    technologies: ["HTML", "CSS", "JavaScript", "React.js", "Tailwind CSS"],
+  },
+  {
+    id: "backend",
+    title: "Backend Development",
+    technologies: ["Node.js", "Express.js", "REST API", "Socket.IO"],
+  },
+  {
+    id: "database",
+    title: "Database Management",
+    technologies: ["SQL Server", "Azure SQL"],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & Deployment",
+    technologies: ["Azure", "Cloudflare", "Render", "Vercel"],
+  },
+  {
+    id: "tools",
+    title: "Development Tools",
+    technologies: ["GitHub", "VS Code", "npm"],
+  },
+];
+
+// Compatibility with existing components
 export const skills = [
-  "JavaScript",
-  "React.js",
-  "Node.js",
-  "Tailwind CSS",
-  "Git",
-  "GitHub",
-  "SQL Server",
-  "Azure",
+  ...new Set(skillCategories.flatMap((category) => category.technologies)),
 ];
