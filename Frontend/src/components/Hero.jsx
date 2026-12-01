@@ -255,7 +255,7 @@ text-base font-medium text-secondary
         </div>
 
         {/* Right side - orbital graphic */}
-        <div className="mx-auto w-full max-w-[720px]">
+        <div className="mx-auto hidden w-full max-w-[720px] md:block">
           <OrbitalGraphic />
         </div>
       </div>
